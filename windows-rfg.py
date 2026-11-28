@@ -20,62 +20,727 @@ THEME_FONT = ("Helvetica", 10)
 
 startmenuopen = False
 
+def bluescreen(bluescreentext, followingornot):
+    if followingornot == True:
+        bluescreenframe = tk.Frame(root, bg="#000080")
+        bluescreenframe.place(x=0, y=0, width=600, height=400)
+        windowstext = tk.Label(bluescreenframe, text="WINDOWS", fg="#ffffff", bg="#000080")
+        windowstext.place(x=255, y=90, width=90, height=26)
+        errortext = tk.Label(bluescreenframe, text=bluescreentext, fg="#ffffff", bg="#000080", wraplength=370)
+        errortext.place(x=115, y=130, width=370, height=140)
+        instructions = tk.Label(bluescreenframe, text="CLICK ANYWHERE TO CONTINUE", fg="#ffffff", bg="#000080")
+        instructions.place(x=135, y=290, width=330, height=30)
+        for widget in [bluescreenframe] + bluescreenframe.winfo_children():
+            widget.bind("<Button-1>", lambda event: bluescreenframe.destroy())
+    else:
+        bluescreenframe = tk.Frame(root, bg="#000080")
+        bluescreenframe.place(x=0, y=0, width=600, height=400)
+        windowstext = tk.Label(bluescreenframe, text="WINDOWS", fg="#ffffff", bg="#000080")
+        windowstext.place(x=255, y=90, width=90, height=26)
+        errortext = tk.Label(bluescreenframe, text=bluescreentext, fg="#ffffff", bg="#000080", wraplength=370)
+        errortext.place(x=115, y=130, width=370, height=140)
+        instructions = tk.Label(bluescreenframe, text="CLICK ANYWHERE TO CONTINUE", fg="#ffffff", bg="#000080")
+        instructions.place(x=135, y=290, width=330, height=30)
+        for widget in [bluescreenframe] + bluescreenframe.winfo_children():
+            widget.bind("<Button-1>", lambda event: [bluescreenframe.destroy(), loadscreen2()])
+        
+
 def mycomputer():
+    closestart()
     for widget in main_frame.winfo_children():
         widget.destroy()
+    bluescreen("WINDOWS RAN INTO A PROBLEM FOR NO REASON", False)
 
 def mydocuments():
+    closestart()
     for widget in main_frame.winfo_children():
         widget.destroy()
+    bluescreen("WINDOWS RAN INTO A PROBLEM FOR NO REASON", False)
 
 def recyclebin():
+    closestart()
     for widget in main_frame.winfo_children():
         widget.destroy()
+    bluescreen("WINDOWS RAN INTO A PROBLEM FOR NO REASON", False)
 
 def openwmplayer():
+    closestart()
     for widget in main_frame.winfo_children():
         widget.destroy()
+    bluescreen("WINDOWS RAN INTO A PROBLEM FOR NO REASON", False)
+
+def word8():
+    global wordwindow
+    global wordbox
+
+def word7():
+    global wordwindow
+    global wordbox
+
+def word6():
+    global wordwindow
+    global wordbox
+
+def word5():
+    global wordwindow
+    global wordbox
+
+def word4():
+    global wordwindow
+    global wordbox
+
+def word3():
+    global wordwindow
+    global wordbox
+
+def word2():
+    global wordwindow
+    global wordbox
+    wordbox = "twin little stars"
+
+def word1():
+    global wordwindow
+    global wordbox
+    wordwindow = tk.Frame(main_frame, bg="#D4D0C8", relief="groove")
+    wordwindow.place(x=0, y=0, width=600, height=370)
+    bluething = tk.Frame(wordwindow, relief="groove")
+    bluething.place(x=0, y=0, width=600, height=30)
+    windowname = tk.Label(bluething, text="Paint", fg="#ffffff")
+    windowname.place(x=0, y=0, width=120, height=30)
+    closebutton = tk.Button(bluething, text="X", command=loadscreen2, fg="#1a1a1a", bg="#D4D0C8")
+    closebutton.place(x=570, y=6, width=18, height=18)
+    wordbox = tk.Text(wordwindow, bg="#ffffff")
+    wordbox.place(x=10, y=50, width=580, height=300)
+    root.update()
+    root.after(3000, word2)
 
 def openword():
+    closestart()
     for widget in main_frame.winfo_children():
         widget.destroy()
+    global wordwindow
+    wordwindow = tk.Frame(main_frame, bg="#D4D0C8", relief="groove")
+    wordwindow.place(x=0, y=0, width=600, height=370)
+    bluething = tk.Frame(wordwindow, relief="groove")
+    bluething.place(x=0, y=0, width=600, height=30)
+    windowname = tk.Label(bluething, text="Microsoft Word RFG", fg="#ffffff")
+    windowname.place(x=0, y=0, width=120, height=30)
+    closebutton = tk.Button(bluething, text="X", command=loadscreen2, fg="#1a1a1a", bg="#D4D0C8")
+    closebutton.place(x=570, y=6, width=18, height=18)
+    wordpath = os.path.join(BASE_DIR, "assets", "word.png")
+    wordwindow.word_img = ImageTk.PhotoImage(Image.open(wordpath).resize((560, 300)))
+    word = tk.Label(wordwindow, image=wordwindow.word_img)
+    word.place(x=20, y=50, width=560, height=300)
+    root.after(5000, word1)
+
+def updateerror2():
+    global updateerrorwindow1
+    global updateerrorwindow2
+    updateerrorwindow1.destroy()
+    root.update()
+    root.after(3000)
+    errorsoundpath = os.path.join(BASE_DIR, "assets", "error.mp3")
+    pygame.mixer.music.load(errorsoundpath)
+    pygame.mixer.music.play(loops=0)
+    updateerrorwindow2 = tk.Frame(main_frame, bg="#D4D0C8", relief="raised")
+    updateerrorwindow2.place(x=210, y=135, width=180, height=130)
+    updateerrorblue2 = tk.Frame(updateerrorwindow2, bg="#2a7de1", relief="raised")
+    updateerrorblue2.place(x=0, y=0, width=180, height=20)
+    closebutton2 = tk.Button(updateerrorblue2, text="X", bg="#D4D0C8", command=lambda: [updateerrorwindow2.destroy(), updatewindow.destroy(), bluescreen("WINDOWS IS BROKEN\nPLEASE REINSTALL WINDOWS", False), bluescreen("WINDOWS HAS CAUSED A GENERAL PROTECTION FAULT IN UPDATE.EXE\nPLEASE DELETE THIS FILE QUICKLY", True)])
+    closebutton2.place(x=161, y=1, width=18, height=18)
+    markpath = os.path.join(BASE_DIR, "assets", "mark.png")
+    updateerrorwindow2.mark1_img = ImageTk.PhotoImage(Image.open(markpath).resize((40,40)))
+    mark2img = tk.Label(updateerrorwindow2, image=updateerrorwindow2.mark1_img)
+    mark2img.place(x=10, y=40, width=40, height=40)
+    trolltext2 = tk.Label(updateerrorwindow2, text="Unable to connect.\nPlease try again later.", wraplength=105, fg="#1a1a1a", bg="#D4D0C8", font=THEME_FONT)
+    trolltext2.place(x=60, y=30, width=110, height=70)
+    okbutton2 = tk.Button(updateerrorwindow2, text="OK", fg="#1a1a1a", bg="#D4D0C8", command=lambda: [updateerrorwindow2.destroy(), updatewindow.destroy(), bluescreen("WINDOWS IS BROKEN\nPLEASE REINSTALL WINDOWS", False), bluescreen("WINDOWS HAS CAUSED A GENERAL PROTECTION FAULT IN UPDATE.EXE\nPLEASE DELETE THIS FILE QUICKLY", True)])
+    okbutton2.place(x=55, y=100, width=70, height=20)
+
+def updateerror1():
+    global updateerrorwindow1
+    errorsoundpath = os.path.join(BASE_DIR, "assets", "error.mp3")
+    pygame.mixer.music.load(errorsoundpath)
+    pygame.mixer.music.play(loops=0)
+    updateerrorwindow1 = tk.Frame(main_frame, bg="#D4D0C8", relief="raised")
+    updateerrorwindow1.place(x=210, y=135, width=180, height=130)
+    updateerrorblue1 = tk.Frame(updateerrorwindow1, bg="#2a7de1", relief="raised")
+    updateerrorblue1.place(x=0, y=0, width=180, height=20)
+    closebutton1 = tk.Button(updateerrorblue1, text="X", bg="#D4D0C8", command=updateerror2)
+    closebutton1.place(x=161, y=1, width=18, height=18)
+    markpath = os.path.join(BASE_DIR, "assets", "mark.png")
+    updateerrorwindow1.mark1_img = ImageTk.PhotoImage(Image.open(markpath).resize((40,40)))
+    mark1img = tk.Label(updateerrorwindow1, image=updateerrorwindow1.mark1_img)
+    mark1img.place(x=10, y=40, width=40, height=40)
+    trolltext1 = tk.Label(updateerrorwindow1, text="Unable to connect. \nThis could be for a few reasons: \n1. You are on the naughty list. \n 2. You do not live in a lavender-coloured house. \n3. Your city has terrible trains.", wraplength=110, fg="#1a1a1a", bg="#D4D0C8", font=("Helvetica", 5))
+    trolltext1.place(x=60, y=20, width=110, height=80)
+    okbutton1 = tk.Button(updateerrorwindow1, text="OK", fg="#1a1a1a", bg="#D4D0C8", command=updateerror2)
+    okbutton1.place(x=55, y=100, width=70, height=20)
+
+def update1():
+    for widget in main_frame.winfo_children():
+        widget.destroy()
+    global updatewindow
+    updatewindow = tk.Frame(main_frame, bg="#D4D0C8", relief="groove")
+    updatewindow.place(x=0, y=0, width=600, height=370)
+    bluething = tk.Frame(updatewindow, relief="groove")
+    bluething.place(x=0, y=0, width=600, height=30)
+    windowname = tk.Label(bluething, text="Windows RFG update", fg="#ffffff")
+    windowname.place(x=0, y=0, width=160, height=30)
+    closebutton = tk.Button(bluething, text="X", command=loadscreen2, fg="#1a1a1a", bg="#D4D0C8")
+    closebutton.place(x=570, y=6, width=18, height=18)
+    windowsrfgupdatepath = os.path.join(BASE_DIR, "assets", "winrfgupdate.png")
+    updatewindow.windowsrfgupdate_img = ImageTk.PhotoImage(Image.open(windowsrfgupdatepath).resize((420, 200)))
+    windowsrfgupdate = tk.Label(updatewindow, image=updatewindow.windowsrfgupdate_img)
+    windowsrfgupdate.place(x=20, y=50, width=420, height=200)
+    textthing = tk.Label(updatewindow, text="Windows is checking for available updates.", bg="#D4D0C8")
+    textthing.place(x=20, y=250, width=260, height=30)
+    textthing2 = tk.Label(updatewindow, text="This is done by draining your bank account to fund Bill Gates' island hopping adventures", bg="#D4D0C8")
+    textthing2.place(x=20, y=270, width=540, height=30)
+    root.update()
+    root.after(7000, updateerror1)
 
 def openupdate():
+    closestart()
     for widget in main_frame.winfo_children():
         widget.destroy()
+    global updatewindow
+    updatewindow = tk.Frame(main_frame, bg="#D4D0C8", relief="groove")
+    updatewindow.place(x=0, y=0, width=600, height=370)
+    bluething = tk.Frame(updatewindow, relief="groove")
+    bluething.place(x=0, y=0, width=600, height=30)
+    windowname = tk.Label(bluething, text="Windows RFG update", fg="#ffffff")
+    windowname.place(x=0, y=0, width=160, height=30)
+    closebutton = tk.Button(bluething, text="X", command=loadscreen2, fg="#1a1a1a", bg="#D4D0C8")
+    closebutton.place(x=570, y=6, width=18, height=18)
+    windowsrfgupdatepath = os.path.join(BASE_DIR, "assets", "winrfgupdate.png")
+    updatewindow.windowsrfgupdate_img = ImageTk.PhotoImage(Image.open(windowsrfgupdatepath).resize((420, 200)))
+    windowsrfgupdate = tk.Label(updatewindow, image=updatewindow.windowsrfgupdate_img)
+    windowsrfgupdate.place(x=20, y=50, width=420, height=200)
+    textthing = tk.Label(updatewindow, text="Welcome to the Windows RFG update wizard!", bg="#D4D0C8")
+    textthing.place(x=20, y=250, width=290, height=30)
+    textthing2 = tk.Label(updatewindow, text="Press next to continue", bg="#D4D0C8")
+    textthing2.place(x=20, y=270, width=150, height=30)
+    nextbutton = tk.Button(updatewindow, text="Next", command=update1, fg="#1a1a1a", bg="#D4D0C8")
+    nextbutton.place(x=450, y=320, width=130, height=30)
 
 def opencrash():
+    closestart()
     for widget in main_frame.winfo_children():
         widget.destroy()
+    for widget in taskbar.winfo_children():
+        widget.destroy()
+    taskbar.destroy()
 
 def opensolitaire():
+    closestart()
     for widget in main_frame.winfo_children():
         widget.destroy()
+    bluescreen("WINDOWS RAN INTO A PROBLEM FOR NO REASON", False)
+
+def food5():
+    for widget in main_frame.winfo_children():
+        widget.destroy()
+    global foodwindow
+    foodwindow = tk.Frame(main_frame, bg="#D4D0C8", relief="groove")
+    foodwindow.place(x=0, y=0, width=600, height=370)
+    bluething = tk.Frame(foodwindow, relief="groove")
+    bluething.place(x=0, y=0, width=600, height=30)
+    windowname = tk.Label(bluething, text="Order food", fg="#ffffff")
+    windowname.place(x=0, y=0, width=100, height=30)
+    closebutton = tk.Button(bluething, text="X", command=loadscreen2, fg="#1a1a1a", bg="#D4D0C8")
+    closebutton.place(x=570, y=6, width=18, height=18)
+    windowsrfgfoodpath = os.path.join(BASE_DIR, "assets", "winrfgfood.png")
+    foodwindow.windowsrfgfood_img = ImageTk.PhotoImage(Image.open(windowsrfgfoodpath).resize((420, 200)))
+    windowsrfgfood = tk.Label(foodwindow, image=foodwindow.windowsrfgfood_img)
+    windowsrfgfood.place(x=20, y=50, width=290, height=60)
+    sometext = tk.Label(foodwindow, text="Thanks for visiting! Come back again soon!", fg="#1a1a1a", bg="#D4D0C8")
+    sometext.place(x=20, y=110, width=550, height=30)
+    somemoretext = tk.Label(foodwindow, text="There is definitely always enough food for everyone TM", fg="#1a1a1a", bg="#D4D0C8")
+    somemoretext.place(x=20, y=140, width=550, height=150)
+    root.after(5000, loadscreen2)
+
+def food4():
+    for widget in main_frame.winfo_children():
+        widget.destroy()
+    global foodwindow
+    foodwindow = tk.Frame(main_frame, bg="#D4D0C8", relief="groove")
+    foodwindow.place(x=0, y=0, width=600, height=370)
+    bluething = tk.Frame(foodwindow, relief="groove")
+    bluething.place(x=0, y=0, width=600, height=30)
+    windowname = tk.Label(bluething, text="Order food", fg="#ffffff")
+    windowname.place(x=0, y=0, width=100, height=30)
+    closebutton = tk.Button(bluething, text="X", command=loadscreen2, fg="#1a1a1a", bg="#D4D0C8")
+    closebutton.place(x=570, y=6, width=18, height=18)
+    windowsrfgfoodpath = os.path.join(BASE_DIR, "assets", "winrfgfood.png")
+    foodwindow.windowsrfgfood_img = ImageTk.PhotoImage(Image.open(windowsrfgfoodpath).resize((420, 200)))
+    windowsrfgfood = tk.Label(foodwindow, image=foodwindow.windowsrfgfood_img)
+    windowsrfgfood.place(x=20, y=50, width=290, height=60)
+    sometext = tk.Label(foodwindow, text="Sorry, the food you ordered has sold out.", fg="#1a1a1a", bg="#D4D0C8")
+    sometext.place(x=20, y=110, width=290, height=30)
+    somemoretext = tk.Label(foodwindow, text="We will restock it shortly! \nWould you like to try again?", fg="#1a1a1a", bg="#D4D0C8")
+    somemoretext.place(x=20, y=140, width=470, height=150)
+    trybutton = tk.Button(foodwindow, text="Try again", command=food3, fg="#1a1a1a", bg="#D4D0C8")
+    trybutton.place(x=310, y=320, width=130, height=30)
+    quitbutton = tk.Button(foodwindow, text="Quit", command=food5, fg="#1a1a1a", bg="#D4D0C8")
+    quitbutton.place(x=450, y=320, width=130, height=30)
+
+def food3():
+    for widget in main_frame.winfo_children():
+        widget.destroy()
+    global foodwindow
+    foodwindow = tk.Frame(main_frame, bg="#D4D0C8", relief="groove")
+    foodwindow.place(x=0, y=0, width=600, height=370)
+    bluething = tk.Frame(foodwindow, relief="groove")
+    bluething.place(x=0, y=0, width=600, height=30)
+    windowname = tk.Label(bluething, text="Order food", fg="#ffffff")
+    windowname.place(x=0, y=0, width=100, height=30)
+    closebutton = tk.Button(bluething, text="X", command=loadscreen2, fg="#1a1a1a", bg="#D4D0C8")
+    closebutton.place(x=570, y=6, width=18, height=18)
+    windowsrfgfoodpath = os.path.join(BASE_DIR, "assets", "winrfgfood.png")
+    foodwindow.windowsrfgfood_img = ImageTk.PhotoImage(Image.open(windowsrfgfoodpath).resize((420, 200)))
+    windowsrfgfood = tk.Label(foodwindow, image=foodwindow.windowsrfgfood_img)
+    windowsrfgfood.place(x=20, y=50, width=290, height=60)
+    availablefood = tk.Label(foodwindow, text="Available food:", fg="#1a1a1a", bg="#D4D0C8")
+    availablefood.place(x=390, y=67, width=90, height=26)
+    sometext = tk.Label(foodwindow, text="Click the button next to anything you want.", fg="#1a1a1a", bg="#D4D0C8")
+    sometext.place(x=20, y=110, width=290, height=30)
+    moajanat = tk.Label(foodwindow, text="Bebberoni Moajanat", fg="#1a1a1a", bg="#D4D0C8")
+    moajanat.place(x=60, y=170, width=170, height=30)
+    karaage = tk.Label(foodwindow, text="Karaage Chicken Bones", fg="#1a1a1a", bg="#D4D0C8")
+    karaage.place(x=60, y=215, width=170, height=30)
+    coffee = tk.Label(foodwindow, text="Ersatz Ersatz Coffee", fg="#1a1a1a", bg="#D4D0C8")
+    coffee.place(x=60, y=260, width=170, height=30)
+    moajanatbtn = tk.Button(foodwindow, text="Order", command=food4, fg="#1a1a1a", bg="#D4D0C8")
+    moajanatbtn.place(x=440, y=170, width=100, height=30)
+    karaagebtn = tk.Button(foodwindow, text="Order", command=food4, fg="#1a1a1a", bg="#D4D0C8")
+    karaagebtn.place(x=440, y=215, width=100, height=30)
+    coffeebtn = tk.Button(foodwindow, text="Order", command=food4, fg="#1a1a1a", bg="#D4D0C8")
+    coffeebtn.place(x=440, y=260, width=100, height=30)
+    quitbutton = tk.Button(foodwindow, text="Quit", command=food5, fg="#1a1a1a", bg="#D4D0C8")
+    quitbutton.place(x=450, y=320, width=130, height=30)
+
+def food2():
+    for widget in main_frame.winfo_children():
+        widget.destroy()
+    global foodwindow
+    foodwindow = tk.Frame(main_frame, bg="#D4D0C8", relief="groove")
+    foodwindow.place(x=0, y=0, width=600, height=370)
+    bluething = tk.Frame(foodwindow, relief="groove")
+    bluething.place(x=0, y=0, width=600, height=30)
+    windowname = tk.Label(bluething, text="Order food", fg="#ffffff")
+    windowname.place(x=0, y=0, width=100, height=30)
+    closebutton = tk.Button(bluething, text="X", command=loadscreen2, fg="#1a1a1a", bg="#D4D0C8")
+    closebutton.place(x=570, y=6, width=18, height=18)
+    windowsrfgfoodpath = os.path.join(BASE_DIR, "assets", "winrfgfood.png")
+    foodwindow.windowsrfgfood_img = ImageTk.PhotoImage(Image.open(windowsrfgfoodpath).resize((290, 60)))
+    windowsrfgupdate = tk.Label(foodwindow, image=foodwindow.windowsrfgfood_img)
+    windowsrfgupdate.place(x=20, y=50, width=290, height=60)
+    textthing = tk.Label(foodwindow, text="Files downloaded, please wait for a while more so we can waste your time.", wraplength=200, bg="#D4D0C8")
+    textthing.place(x=20, y=110, width=550, height=200)
+    root.update()
+    root.after(10000, food3)
+
+def food1():
+    for widget in main_frame.winfo_children():
+        widget.destroy()
+    global foodwindow
+    foodwindow = tk.Frame(main_frame, bg="#D4D0C8", relief="groove")
+    foodwindow.place(x=0, y=0, width=600, height=370)
+    bluething = tk.Frame(foodwindow, relief="groove")
+    bluething.place(x=0, y=0, width=600, height=30)
+    windowname = tk.Label(bluething, text="Order food", fg="#ffffff")
+    windowname.place(x=0, y=0, width=100, height=30)
+    closebutton = tk.Button(bluething, text="X", command=loadscreen2, fg="#1a1a1a", bg="#D4D0C8")
+    closebutton.place(x=570, y=6, width=18, height=18)
+    windowsrfgfoodpath = os.path.join(BASE_DIR, "assets", "winrfgfood.png")
+    foodwindow.windowsrfgfood_img = ImageTk.PhotoImage(Image.open(windowsrfgfoodpath).resize((290, 60)))
+    windowsrfgupdate = tk.Label(foodwindow, image=foodwindow.windowsrfgfood_img)
+    windowsrfgupdate.place(x=20, y=50, width=290, height=60)
+    textthing = tk.Label(foodwindow, text="Please wait while we connect to our online database and retrieve all available meals. This may take a few minutes.", wraplength=200, bg="#D4D0C8")
+    textthing.place(x=20, y=110, width=550, height=200)
+    root.update()
+    root.after(10000, food2)
 
 def openfood():
+    closestart()
     for widget in main_frame.winfo_children():
         widget.destroy()
+    global foodwindow
+    foodwindow = tk.Frame(main_frame, bg="#D4D0C8", relief="groove")
+    foodwindow.place(x=0, y=0, width=600, height=370)
+    bluething = tk.Frame(foodwindow, relief="groove")
+    bluething.place(x=0, y=0, width=600, height=30)
+    windowname = tk.Label(bluething, text="Order food", fg="#ffffff")
+    windowname.place(x=0, y=0, width=100, height=30)
+    closebutton = tk.Button(bluething, text="X", command=loadscreen2, fg="#1a1a1a", bg="#D4D0C8")
+    closebutton.place(x=570, y=6, width=18, height=18)
+    windowsrfgfoodpath = os.path.join(BASE_DIR, "assets", "winrfgfood.png")
+    foodwindow.windowsrfgfood_img = ImageTk.PhotoImage(Image.open(windowsrfgfoodpath).resize((420, 200)))
+    windowsrfgupdate = tk.Label(foodwindow, image=foodwindow.windowsrfgfood_img)
+    windowsrfgupdate.place(x=20, y=50, width=290, height=60)
+    textthing = tk.Label(foodwindow, text="One of the newest features in Windows RFG is the ability to order food online. \nYou can order from a huge selection of quality goods and they will be delivered to your door within 39 hours (38 off-peak). \nPress next to continue.", wraplength=200, bg="#D4D0C8")
+    textthing.place(x=20, y=110, width=550, height=200)
+    nextbutton = tk.Button(foodwindow, text="Next", command=food1, fg="#1a1a1a", bg="#D4D0C8")
+    nextbutton.place(x=450, y=320, width=130, height=30)
+
+def ie3():
+    global ieerrorwindow1
+    ieerrorwindow1.destroy()
+    root.update()
+    time.sleep(3)
+    errorsoundpath = os.path.join(BASE_DIR, "assets", "error.mp3")
+    pygame.mixer.music.load(errorsoundpath)
+    pygame.mixer.music.play(loops=0)
+    ieerrorwindow2 = tk.Frame(main_frame, bg="#D4D0C8", relief="raised")
+    ieerrorwindow2.place(x=210, y=135, width=180, height=130)
+    ieerrorblue2 = tk.Frame(ieerrorwindow2, bg="#2a7de1", relief="raised")
+    ieerrorblue2.place(x=0, y=0, width=180, height=20)
+    closebutton2 = tk.Button(ieerrorblue2, text="X", bg="#D4D0C8", command=loadscreen2)
+    closebutton2.place(x=161, y=1, width=18, height=18)
+    markpath = os.path.join(BASE_DIR, "assets", "mark.png")
+    ieerrorwindow2.mark2_img = ImageTk.PhotoImage(Image.open(markpath).resize((40,40)))
+    mark2img = tk.Label(ieerrorwindow2, image=ieerrorwindow2.mark2_img)
+    mark2img.place(x=10, y=40, width=40, height=40)
+    trolltext2 = tk.Label(ieerrorwindow2, text="iexplorer.exe performed an illegal operation for no reason. Probably because you have a skill issue.", wraplength=110, fg="#1a1a1a", bg="#D4D0C8", font=("Helvetica", 6))
+    trolltext2.place(x=60, y=20, width=110, height=80)
+    okbutton2 = tk.Button(ieerrorwindow2, text="OK", fg="#1a1a1a", bg="#D4D0C8", command=loadscreen2)
+    okbutton2.place(x=55, y=100, width=70, height=20)
+
+def ie2():
+    global ieerrorwindow1
+    errorsoundpath = os.path.join(BASE_DIR, "assets", "error.mp3")
+    pygame.mixer.music.load(errorsoundpath)
+    pygame.mixer.music.play(loops=0)
+    ieerrorwindow1 = tk.Frame(main_frame, bg="#D4D0C8", relief="raised")
+    ieerrorwindow1.place(x=210, y=135, width=180, height=130)
+    ieerrorblue1 = tk.Frame(ieerrorwindow1, bg="#2a7de1", relief="raised")
+    ieerrorblue1.place(x=0, y=0, width=180, height=20)
+    closebutton1 = tk.Button(ieerrorblue1, text="X", bg="#D4D0C8", command=ie3)
+    closebutton1.place(x=161, y=1, width=18, height=18)
+    markpath = os.path.join(BASE_DIR, "assets", "mark.png")
+    ieerrorwindow1.mark1_img = ImageTk.PhotoImage(Image.open(markpath).resize((40,40)))
+    mark1img = tk.Label(ieerrorwindow1, image=ieerrorwindow1.mark1_img)
+    mark1img.place(x=10, y=40, width=40, height=40)
+    trolltext1 = tk.Label(ieerrorwindow1, text="Unable to connect. \nThis could be for a few reasons: \n1. You do not have an ISP. \n 2. The internet is broken. \n3. Internet Explorer did not like your guts.", wraplength=110, fg="#1a1a1a", bg="#D4D0C8", font=("Helvetica", 5))
+    trolltext1.place(x=60, y=20, width=110, height=80)
+    okbutton1 = tk.Button(ieerrorwindow1, text="OK", fg="#1a1a1a", bg="#D4D0C8", command=ie3)
+    okbutton1.place(x=55, y=100, width=70, height=20)
+
+
+def ie1():
+    for widget in main_frame.winfo_children():
+        widget.destroy()
+    global iewindow
+    iewindow = tk.Frame(main_frame, bg="#D4D0C8", relief="groove")
+    iewindow.place(x=0, y=0, width=600, height=370)
+    bluething = tk.Frame(iewindow, relief="groove")
+    bluething.place(x=0, y=0, width=600, height=30)
+    windowname = tk.Label(bluething, text="Internet Explorer", fg="#ffffff")
+    windowname.place(x=0, y=0, width=120, height=30)
+    closebutton = tk.Button(bluething, text="X", command=loadscreen2, fg="#1a1a1a", bg="#D4D0C8")
+    closebutton.place(x=570, y=6, width=18, height=18)
+    sometext = tk.Label(iewindow, text="Connecting...", fg="#1a1a1a", bg="#D4D0C8")
+    sometext.place(x=0, y=344, width=90, height=26)
+    root.after(5000, ie2)
 
 def openie():
+    closestart()
     for widget in main_frame.winfo_children():
         widget.destroy()
+    global iewindow
+    iewindow = tk.Frame(main_frame, bg="#D4D0C8", relief="groove")
+    iewindow.place(x=0, y=0, width=600, height=370)
+    bluething = tk.Frame(iewindow, relief="groove")
+    bluething.place(x=0, y=0, width=600, height=30)
+    windowname = tk.Label(bluething, text="Internet Explorer", fg="#ffffff")
+    windowname.place(x=0, y=0, width=120, height=30)
+    closebutton = tk.Button(bluething, text="X", command=loadscreen2, fg="#1a1a1a", bg="#D4D0C8")
+    closebutton.place(x=570, y=6, width=18, height=18)
+    iepath = os.path.join(BASE_DIR, "assets", "ie.png")
+    iewindow.ie_img = ImageTk.PhotoImage(Image.open(iepath).resize((560, 300)))
+    ie = tk.Label(iewindow, image=iewindow.ie_img)
+    ie.place(x=20, y=50, width=560, height=300)
+    root.after(5000, ie1)
+
+def paint1():
+    paintwindow = tk.Frame(main_frame, bg="#D4D0C8", relief="groove")
+    paintwindow.place(x=0, y=0, width=600, height=370)
+    bluething = tk.Frame(paintwindow, relief="groove")
+    bluething.place(x=0, y=0, width=600, height=30)
+    windowname = tk.Label(bluething, text="Paint", fg="#ffffff")
+    windowname.place(x=0, y=0, width=120, height=30)
+    closebutton = tk.Button(bluething, text="X", command=loadscreen2, fg="#1a1a1a", bg="#D4D0C8")
+    closebutton.place(x=570, y=6, width=18, height=18)
+    paintcanvas = tk.Canvas(paintwindow, bg="#ffffff", highlightthickness=1, highlightbackground="#828282")
+    paintcanvas.place(x=10, y=50, width=580, height=300)
+    sometext = tk.Label(paintwindow, text="No.", fg="#1a1a1a", bg="#ffffff", font=("Helvetica", 40))
+    sometext.place(x=160, y=95, width=260, height=110)
 
 def openpaint():
+    closestart()
     for widget in main_frame.winfo_children():
         widget.destroy()
+    paintpath = os.path.join(BASE_DIR, "assets", "paint.png")
+    main_frame.paint_img = ImageTk.PhotoImage(Image.open(paintpath).resize((560, 300)))
+    paint = tk.Label(main_frame, image=main_frame.paint_img)
+    paint.place(x=20, y=30, width=560, height=300)
+    root.update()
+    root.after(5000, paint1)
 
 def openhelp():
+    closestart()
     for widget in main_frame.winfo_children():
         widget.destroy()
+    bluescreen("WINDOWS RAN INTO A PROBLEM FOR NO REASON", False)
+
+def rebootactual():
+    main_frame.destroy()
+    taskbar.destroy()
+    boot()
+
+def reboot2():
+    for widget in main_frame.winfo_children():
+        widget.destroy()
+    errorsoundpath = os.path.join(BASE_DIR, "assets", "error.mp3")
+    pygame.mixer.music.load(errorsoundpath)
+    pygame.mixer.music.play(loops=0)
+    trollwindow1 = tk.Frame(main_frame, bg="#D4D0C8", relief="raised")
+    trollwindow1.place(x=210, y=135, width=180, height=130)
+    trollblue1 = tk.Frame(trollwindow1, bg="#2a7de1", relief="raised")
+    trollblue1.place(x=0, y=0, width=180, height=20)
+    closebutton1 = tk.Button(trollblue1, text="X", bg="#D4D0C8", command=lambda: [trollwindow1.destroy(), rebootactual()])
+    closebutton1.place(x=161, y=1, width=18, height=18)
+    markpath = os.path.join(BASE_DIR, "assets", "mark.png")
+    trollwindow1.mark1_img = ImageTk.PhotoImage(Image.open(markpath).resize((40,40)))
+    mark1img = tk.Label(trollwindow1, image=trollwindow1.mark1_img)
+    mark1img.place(x=10, y=40, width=40, height=40)
+    trolltext1 = tk.Label(trollwindow1, text="Windows is going to let you off this time... but dont think you'll get off so easy every time!", wraplength=105, font=("Helvetica", 7), fg="#1a1a1a", bg="#D4D0C8")
+    trolltext1.place(x=60, y=30, width=110, height=70)
+    okbutton1 = tk.Button(trollwindow1, text="OK", fg="#1a1a1a", bg="#D4D0C8", command=lambda: [trollwindow1.destroy(), rebootactual()])
+    okbutton1.place(x=55, y=100, width=70, height=20)
+    root.update()
+
+def reboot1():
+    for widget in main_frame.winfo_children():
+        widget.destroy()
+    errorsoundpath = os.path.join(BASE_DIR, "assets", "error.mp3")
+    pygame.mixer.music.load(errorsoundpath)
+    pygame.mixer.music.play(loops=0)
+    trollwindow1 = tk.Frame(main_frame, bg="#D4D0C8", relief="raised")
+    trollwindow1.place(x=210, y=135, width=180, height=130)
+    trollblue1 = tk.Frame(trollwindow1, bg="#2a7de1", relief="raised")
+    trollblue1.place(x=0, y=0, width=180, height=20)
+    closebutton1 = tk.Button(trollblue1, text="X", bg="#D4D0C8", command=lambda: [trollwindow1.destroy(), root.after(3000, reboot2)])
+    closebutton1.place(x=161, y=1, width=18, height=18)
+    markpath = os.path.join(BASE_DIR, "assets", "mark.png")
+    trollwindow1.mark1_img = ImageTk.PhotoImage(Image.open(markpath).resize((40,40)))
+    mark1img = tk.Label(trollwindow1, image=trollwindow1.mark1_img)
+    mark1img.place(x=10, y=40, width=40, height=40)
+    trolltext1 = tk.Label(trollwindow1, text="No... you're hiding something.", wraplength=105, font=("Helvetica", 7), fg="#1a1a1a", bg="#D4D0C8")
+    trolltext1.place(x=60, y=30, width=110, height=70)
+    okbutton1 = tk.Button(trollwindow1, text="OK", fg="#1a1a1a", bg="#D4D0C8", command=lambda: [trollwindow1.destroy(), root.after(3000, reboot2)])
+    okbutton1.place(x=55, y=100, width=70, height=20)
+    root.update()
 
 def reboot():
+    closestart()
     for widget in main_frame.winfo_children():
         widget.destroy()
+    root.update()
+    time.sleep(3)
+    errorsoundpath = os.path.join(BASE_DIR, "assets", "error.mp3")
+    pygame.mixer.music.load(errorsoundpath)
+    pygame.mixer.music.play(loops=0)
+    trollwindow1 = tk.Frame(main_frame, bg="#D4D0C8", relief="raised")
+    trollwindow1.place(x=210, y=135, width=180, height=130)
+    trollblue1 = tk.Frame(trollwindow1, bg="#2a7de1", relief="raised")
+    trollblue1.place(x=0, y=0, width=180, height=20)
+    closebutton1 = tk.Button(trollblue1, text="X", bg="#D4D0C8", command=lambda: [trollwindow1.destroy(), root.after(3000, reboot1)])
+    closebutton1.place(x=161, y=1, width=18, height=18)
+    markpath = os.path.join(BASE_DIR, "assets", "mark.png")
+    trollwindow1.mark1_img = ImageTk.PhotoImage(Image.open(markpath).resize((40,40)))
+    mark1img = tk.Label(trollwindow1, image=trollwindow1.mark1_img)
+    mark1img.place(x=10, y=40, width=40, height=40)
+    trolltext1 = tk.Label(trollwindow1, text="Windows was unable to shut down. Please make sure there is no reason why this would happen and click OK.", wraplength=105, font=("Helvetica", 7), fg="#1a1a1a", bg="#D4D0C8")
+    trolltext1.place(x=60, y=30, width=110, height=70)
+    okbutton1 = tk.Button(trollwindow1, text="OK", fg="#1a1a1a", bg="#D4D0C8", command=lambda: [trollwindow1.destroy(), root.after(3000, reboot1)])
+    okbutton1.place(x=55, y=100, width=70, height=20)
+    root.update()
+
+def shutdownactual():
+    main_frame.destroy()
+    taskbar.destroy()
+    tk.Label(root, text="Windows RFG").pack(pady=5)
+    tk.Label(root, text="Made by Aika").pack(pady=5)
+    tk.Label(root, text="Original by James Cliffe").pack(pady=5)
+    tk.Label(root, text="Hope you enjoyed!").pack(pady=5)
+    tk.Button(root, text="Reboot", command=boot).pack(pady=5)
+
+def shutdown6():
+    for widget in main_frame.winfo_children():
+        widget.destroy()
+    errorsoundpath = os.path.join(BASE_DIR, "assets", "error.mp3")
+    pygame.mixer.music.load(errorsoundpath)
+    pygame.mixer.music.play(loops=0)
+    trollwindow1 = tk.Frame(main_frame, bg="#D4D0C8", relief="raised")
+    trollwindow1.place(x=210, y=135, width=180, height=130)
+    trollblue1 = tk.Frame(trollwindow1, bg="#2a7de1", relief="raised")
+    trollblue1.place(x=0, y=0, width=180, height=20)
+    closebutton1 = tk.Button(trollblue1, text="X", bg="#D4D0C8", command=lambda: [trollwindow1.destroy(), root.after(3000, shutdownactual())])
+    closebutton1.place(x=161, y=1, width=18, height=18)
+    markpath = os.path.join(BASE_DIR, "assets", "mark.png")
+    trollwindow1.mark1_img = ImageTk.PhotoImage(Image.open(markpath).resize((40,40)))
+    mark1img = tk.Label(trollwindow1, image=trollwindow1.mark1_img)
+    mark1img.place(x=10, y=40, width=40, height=40)
+    trolltext1 = tk.Label(trollwindow1, text="Windows was unable to shut down.\nThis could be due to the buildup of limescale on your processor.", wraplength=105, font=("Helvetica", 7), fg="#1a1a1a", bg="#D4D0C8")
+    trolltext1.place(x=60, y=30, width=110, height=70)
+    okbutton1 = tk.Button(trollwindow1, text="OK", fg="#1a1a1a", bg="#D4D0C8", command=lambda: [trollwindow1.destroy(), root.after(3000, shutdownactual())])
+    okbutton1.place(x=55, y=100, width=70, height=20)
+    root.update()
+
+def shutdown5():
+    for widget in main_frame.winfo_children():
+        widget.destroy()
+    errorsoundpath = os.path.join(BASE_DIR, "assets", "error.mp3")
+    pygame.mixer.music.load(errorsoundpath)
+    pygame.mixer.music.play(loops=0)
+    trollwindow1 = tk.Frame(main_frame, bg="#D4D0C8", relief="raised")
+    trollwindow1.place(x=210, y=135, width=180, height=130)
+    trollblue1 = tk.Frame(trollwindow1, bg="#2a7de1", relief="raised")
+    trollblue1.place(x=0, y=0, width=180, height=20)
+    closebutton1 = tk.Button(trollblue1, text="X", bg="#D4D0C8", command=lambda: [trollwindow1.destroy(), root.after(3000, shutdown6())])
+    closebutton1.place(x=161, y=1, width=18, height=18)
+    markpath = os.path.join(BASE_DIR, "assets", "mark.png")
+    trollwindow1.mark1_img = ImageTk.PhotoImage(Image.open(markpath).resize((40,40)))
+    mark1img = tk.Label(trollwindow1, image=trollwindow1.mark1_img)
+    mark1img.place(x=10, y=40, width=40, height=40)
+    trolltext1 = tk.Label(trollwindow1, text="Windows was unable to shut down.\nYou could have left a program on... is that what you've done? Is it?", wraplength=105, font=("Helvetica", 7), fg="#1a1a1a", bg="#D4D0C8")
+    trolltext1.place(x=60, y=30, width=110, height=70)
+    okbutton1 = tk.Button(trollwindow1, text="OK", fg="#1a1a1a", bg="#D4D0C8", command=lambda: [trollwindow1.destroy(), root.after(3000, shutdown6())])
+    okbutton1.place(x=55, y=100, width=70, height=20)
+    root.update()
+
+def shutdown4():
+    for widget in main_frame.winfo_children():
+        widget.destroy()
+    errorsoundpath = os.path.join(BASE_DIR, "assets", "error.mp3")
+    pygame.mixer.music.load(errorsoundpath)
+    pygame.mixer.music.play(loops=0)
+    trollwindow1 = tk.Frame(main_frame, bg="#D4D0C8", relief="raised")
+    trollwindow1.place(x=210, y=135, width=180, height=130)
+    trollblue1 = tk.Frame(trollwindow1, bg="#2a7de1", relief="raised")
+    trollblue1.place(x=0, y=0, width=180, height=20)
+    closebutton1 = tk.Button(trollblue1, text="X", bg="#D4D0C8", command=trollwindow1.destroy)
+    closebutton1.place(x=161, y=1, width=18, height=18)
+    markpath = os.path.join(BASE_DIR, "assets", "mark.png")
+    trollwindow1.mark1_img = ImageTk.PhotoImage(Image.open(markpath).resize((40,40)))
+    mark1img = tk.Label(trollwindow1, image=trollwindow1.mark1_img)
+    mark1img.place(x=10, y=40, width=40, height=40)
+    trolltext1 = tk.Label(trollwindow1, text="Are you sure?\nFine... if you click yes now, Windows RFG will shut down now... honest.", wraplength=105, font=("Helvetica", 7), fg="#1a1a1a", bg="#D4D0C8")
+    trolltext1.place(x=60, y=30, width=110, height=70)
+    yesbutton1 = tk.Button(trollwindow1, text="OK", fg="#1a1a1a", bg="#D4D0C8", command=lambda: [trollwindow1.destroy(), root.after(3000, shutdown5())])
+    yesbutton1.place(x=15, y=100, width=70, height=20)
+    nobutton1 = tk.Button(trollwindow1, text="OK", fg="#1a1a1a", bg="#D4D0C8", command=lambda: [trollwindow1.destroy(), loadscreen2()])
+    nobutton1.place(x=100, y=100, width=70, height=20)
+    root.update()
+
+def shutdown3():
+    for widget in main_frame.winfo_children():
+        widget.destroy()
+    errorsoundpath = os.path.join(BASE_DIR, "assets", "error.mp3")
+    pygame.mixer.music.load(errorsoundpath)
+    pygame.mixer.music.play(loops=0)
+    trollwindow1 = tk.Frame(main_frame, bg="#D4D0C8", relief="raised")
+    trollwindow1.place(x=210, y=135, width=180, height=130)
+    trollblue1 = tk.Frame(trollwindow1, bg="#2a7de1", relief="raised")
+    trollblue1.place(x=0, y=0, width=180, height=20)
+    closebutton1 = tk.Button(trollblue1, text="X", bg="#D4D0C8", command=trollwindow1.destroy)
+    closebutton1.place(x=161, y=1, width=18, height=18)
+    markpath = os.path.join(BASE_DIR, "assets", "mark.png")
+    trollwindow1.mark1_img = ImageTk.PhotoImage(Image.open(markpath).resize((40,40)))
+    mark1img = tk.Label(trollwindow1, image=trollwindow1.mark1_img)
+    mark1img.place(x=10, y=40, width=40, height=40)
+    trolltext1 = tk.Label(trollwindow1, text="Are you sure?\nSurely you love Windows RFG more than this!", wraplength=105, font=("Helvetica", 7), fg="#1a1a1a", bg="#D4D0C8")
+    trolltext1.place(x=60, y=30, width=110, height=70)
+    yesbutton1 = tk.Button(trollwindow1, text="OK", fg="#1a1a1a", bg="#D4D0C8", command=lambda: [trollwindow1.destroy(), root.after(3000, shutdown4())])
+    yesbutton1.place(x=15, y=100, width=70, height=20)
+    nobutton1 = tk.Button(trollwindow1, text="OK", fg="#1a1a1a", bg="#D4D0C8", command=lambda: [trollwindow1.destroy(), loadscreen2()])
+    nobutton1.place(x=100, y=100, width=70, height=20)
+    root.update()
+
+def shutdown2():
+    for widget in main_frame.winfo_children():
+        widget.destroy()
+    errorsoundpath = os.path.join(BASE_DIR, "assets", "error.mp3")
+    pygame.mixer.music.load(errorsoundpath)
+    pygame.mixer.music.play(loops=0)
+    trollwindow1 = tk.Frame(main_frame, bg="#D4D0C8", relief="raised")
+    trollwindow1.place(x=210, y=135, width=180, height=130)
+    trollblue1 = tk.Frame(trollwindow1, bg="#2a7de1", relief="raised")
+    trollblue1.place(x=0, y=0, width=180, height=20)
+    closebutton1 = tk.Button(trollblue1, text="X", bg="#D4D0C8", command=trollwindow1.destroy)
+    closebutton1.place(x=161, y=1, width=18, height=18)
+    markpath = os.path.join(BASE_DIR, "assets", "mark.png")
+    trollwindow1.mark1_img = ImageTk.PhotoImage(Image.open(markpath).resize((40,40)))
+    mark1img = tk.Label(trollwindow1, image=trollwindow1.mark1_img)
+    mark1img.place(x=10, y=40, width=40, height=40)
+    trolltext1 = tk.Label(trollwindow1, text="Are you sure?\nYou could go on paint and do some glorious artwork!", wraplength=105, font=("Helvetica", 7), fg="#1a1a1a", bg="#D4D0C8")
+    trolltext1.place(x=60, y=30, width=110, height=70)
+    yesbutton1 = tk.Button(trollwindow1, text="OK", fg="#1a1a1a", bg="#D4D0C8", command=lambda: [trollwindow1.destroy(), root.after(3000, shutdown3())])
+    yesbutton1.place(x=15, y=100, width=70, height=20)
+    nobutton1 = tk.Button(trollwindow1, text="OK", fg="#1a1a1a", bg="#D4D0C8", command=lambda: [trollwindow1.destroy(), loadscreen2()])
+    nobutton1.place(x=100, y=100, width=70, height=20)
+    root.update()
     
+def shutdown1():
+    for widget in main_frame.winfo_children():
+        widget.destroy()
+    errorsoundpath = os.path.join(BASE_DIR, "assets", "error.mp3")
+    pygame.mixer.music.load(errorsoundpath)
+    pygame.mixer.music.play(loops=0)
+    trollwindow1 = tk.Frame(main_frame, bg="#D4D0C8", relief="raised")
+    trollwindow1.place(x=210, y=135, width=180, height=130)
+    trollblue1 = tk.Frame(trollwindow1, bg="#2a7de1", relief="raised")
+    trollblue1.place(x=0, y=0, width=180, height=20)
+    closebutton1 = tk.Button(trollblue1, text="X", bg="#D4D0C8", command=trollwindow1.destroy)
+    closebutton1.place(x=161, y=1, width=18, height=18)
+    markpath = os.path.join(BASE_DIR, "assets", "mark.png")
+    trollwindow1.mark1_img = ImageTk.PhotoImage(Image.open(markpath).resize((40,40)))
+    mark1img = tk.Label(trollwindow1, image=trollwindow1.mark1_img)
+    mark1img.place(x=10, y=40, width=40, height=40)
+    trolltext1 = tk.Label(trollwindow1, text="Are you sure?\nWhy now, instead of shutting down, order some delicious food from our wide range?", wraplength=105, font=("Helvetica", 7), fg="#1a1a1a", bg="#D4D0C8")
+    trolltext1.place(x=60, y=30, width=110, height=70)
+    yesbutton1 = tk.Button(trollwindow1, text="OK", fg="#1a1a1a", bg="#D4D0C8", command=lambda: [trollwindow1.destroy(), root.after(3000, shutdown2())])
+    yesbutton1.place(x=15, y=100, width=70, height=20)
+    nobutton1 = tk.Button(trollwindow1, text="OK", fg="#1a1a1a", bg="#D4D0C8", command=lambda: [trollwindow1.destroy(), loadscreen2()])
+    nobutton1.place(x=100, y=100, width=70, height=20)
+    root.update()
 
 def shutdown():
+    closestart()
     for widget in main_frame.winfo_children():
         widget.destroy()
+    errorsoundpath = os.path.join(BASE_DIR, "assets", "error.mp3")
+    pygame.mixer.music.load(errorsoundpath)
+    pygame.mixer.music.play(loops=0)
+    trollwindow1 = tk.Frame(main_frame, bg="#D4D0C8", relief="raised")
+    trollwindow1.place(x=210, y=135, width=180, height=130)
+    trollblue1 = tk.Frame(trollwindow1, bg="#2a7de1", relief="raised")
+    trollblue1.place(x=0, y=0, width=180, height=20)
+    closebutton1 = tk.Button(trollblue1, text="X", bg="#D4D0C8", command=trollwindow1.destroy)
+    closebutton1.place(x=161, y=1, width=18, height=18)
+    markpath = os.path.join(BASE_DIR, "assets", "mark.png")
+    trollwindow1.mark1_img = ImageTk.PhotoImage(Image.open(markpath).resize((40,40)))
+    mark1img = tk.Label(trollwindow1, image=trollwindow1.mark1_img)
+    mark1img.place(x=10, y=40, width=40, height=40)
+    trolltext1 = tk.Label(trollwindow1, text="Are you sure you want to quit this wonderful operating system? There is a high chance of your processor overheating.", wraplength=105, font=("Helvetica", 7), fg="#1a1a1a", bg="#D4D0C8")
+    trolltext1.place(x=60, y=30, width=110, height=70)
+    yesbutton1 = tk.Button(trollwindow1, text="OK", fg="#1a1a1a", bg="#D4D0C8", command=lambda: [trollwindow1.destroy(), root.after(3000, shutdown1())])
+    yesbutton1.place(x=15, y=100, width=70, height=20)
+    nobutton1 = tk.Button(trollwindow1, text="OK", fg="#1a1a1a", bg="#D4D0C8", command=lambda: [trollwindow1.destroy(), loadscreen2()])
+    nobutton1.place(x=100, y=100, width=70, height=20)
+    root.update()
 
 def openstart():
     global startmenu
@@ -87,25 +752,25 @@ def openstart():
     startmenu.startrfg_img = ImageTk.PhotoImage(Image.open(startrfgimgpath).resize((40, 300)))
     startmenurfg = tk.Label(startmenu, image=startmenu.startrfg_img, bg="#D4D0C8")
     startmenurfg.place(x=0, y=0, width=40, height=300)
-    wordbtn = tk.Button(startmenu, text="Word", fg="#1a1a1a", bg="#D4D0C8", font=THEME_FONT, command=openword and startmenu.destroy)
+    wordbtn = tk.Button(startmenu, text="Word", fg="#1a1a1a", bg="#D4D0C8", font=THEME_FONT, command=openword)
     wordbtn.place(x=40, y=0, width=200, height=30)
-    updatebtn = tk.Button(startmenu, text="Windows Update", fg="#1a1a1a", bg="#D4D0C8", font=THEME_FONT, command=openupdate and startmenu.destroy)
+    updatebtn = tk.Button(startmenu, text="Windows Update", fg="#1a1a1a", bg="#D4D0C8", font=THEME_FONT, command=openupdate)
     updatebtn.place(x=40, y=30, width=200, height=30)
-    crashbtn = tk.Button(startmenu, text="Crash", fg="#1a1a1a", bg="#D4D0C8", font=THEME_FONT, command=opencrash and startmenu.destroy)
+    crashbtn = tk.Button(startmenu, text="Crash", fg="#1a1a1a", bg="#D4D0C8", font=THEME_FONT, command=opencrash)
     crashbtn.place(x=40, y=60, width=200, height=30)
-    solitairebtn = tk.Button(startmenu, text="Solitaire", fg="#1a1a1a", bg="#D4D0C8", font=THEME_FONT, command=opensolitaire and startmenu.destroy)
+    solitairebtn = tk.Button(startmenu, text="Solitaire", fg="#1a1a1a", bg="#D4D0C8", font=THEME_FONT, command=opensolitaire)
     solitairebtn.place(x=40, y=90, width=200, height=30)
-    foodbtn = tk.Button(startmenu, text="Order Food", fg="#1a1a1a", bg="#D4D0C8", font=THEME_FONT, command=openfood and startmenu.destroy)
+    foodbtn = tk.Button(startmenu, text="Order Food", fg="#1a1a1a", bg="#D4D0C8", font=THEME_FONT, command=openfood)
     foodbtn.place(x=40, y=120, width=200, height=30)
-    iebtn = tk.Button(startmenu, text="Go Online", fg="#1a1a1a", bg="#D4D0C8", font=THEME_FONT, command=openie and startmenu.destroy)
+    iebtn = tk.Button(startmenu, text="Go Online", fg="#1a1a1a", bg="#D4D0C8", font=THEME_FONT, command=openie)
     iebtn.place(x=40, y=150, width=200, height=30)
-    paintbtn = tk.Button(startmenu, text="Paint", fg="#1a1a1a", bg="#D4D0C8", font=THEME_FONT, command=openpaint and startmenu.destroy)
+    paintbtn = tk.Button(startmenu, text="Paint", fg="#1a1a1a", bg="#D4D0C8", font=THEME_FONT, command=openpaint)
     paintbtn.place(x=40, y=180, width=200, height=30)
-    helpbtn = tk.Button(startmenu, text="Help", fg="#1a1a1a", bg="#D4D0C8", font=THEME_FONT, command=openhelp and startmenu.destroy)
+    helpbtn = tk.Button(startmenu, text="Help", fg="#1a1a1a", bg="#D4D0C8", font=THEME_FONT, command=openhelp)
     helpbtn.place(x=40, y=210, width=200, height=30)
-    rebootbtn = tk.Button(startmenu, text="Reboot", fg="#1a1a1a", bg="#D4D0C8", font=THEME_FONT, command=reboot and startmenu.destroy)
+    rebootbtn = tk.Button(startmenu, text="Reboot", fg="#1a1a1a", bg="#D4D0C8", font=THEME_FONT, command=reboot)
     rebootbtn.place(x=40, y=240, width=200, height=30)
-    shutdownbtn = tk.Button(startmenu, text="Shut Down", fg="#1a1a1a", bg="#D4D0C8", font=THEME_FONT, command=shutdown and startmenu.destroy)
+    shutdownbtn = tk.Button(startmenu, text="Shut Down", fg="#1a1a1a", bg="#D4D0C8", font=THEME_FONT, command=shutdown)
     shutdownbtn.place(x=40, y=270, width=200, height=30)
     root.update()
     root.after(5000, startmenu.destroy)
@@ -123,7 +788,6 @@ def startbutton():
         closestart()
 
 def troll1():
-    pixel = tk.PhotoImage(width=1, height=1)
     errorsoundpath = os.path.join(BASE_DIR, "assets", "error.mp3")
     pygame.mixer.music.load(errorsoundpath)
     pygame.mixer.music.play(loops=0)
@@ -131,21 +795,66 @@ def troll1():
     trollwindow1.place(x=210, y=135, width=180, height=130)
     trollblue1 = tk.Frame(trollwindow1, bg="#2a7de1", relief="raised")
     trollblue1.place(x=0, y=0, width=180, height=20)
-    closebutton1 = tk.Button(trollblue1, text="X", image=pixel, bg="#D4D0C8", command=trollwindow1.destroy)
+    closebutton1 = tk.Button(trollblue1, text="X", bg="#D4D0C8", command=trollwindow1.destroy)
     closebutton1.place(x=161, y=1, width=18, height=18)
     markpath = os.path.join(BASE_DIR, "assets", "mark.png")
     trollwindow1.mark1_img = ImageTk.PhotoImage(Image.open(markpath).resize((40,40)))
     mark1img = tk.Label(trollwindow1, image=trollwindow1.mark1_img)
     mark1img.place(x=10, y=40, width=40, height=40)
-    trolltext1 = tk.Label(trollwindow1, text="Required dll: windows.dll has been found. so windows has deleted it.", fg="#1a1a1a", bg="#D4D0C8", font=THEME_FONT)
-    trolltext1.place(x=60, y=35, width=110, height=60)
-    okbutton1 = tk.Button(trollwindow1, text="OK", image=pixel, fg="#1a1a1a", bg="#D4D0C8", command=trollwindow1.destroy)
+    trolltext1 = tk.Label(trollwindow1, text="Required dll: \nwindows.dll \nhas been found. so windows has deleted it.", wraplength=105, font=("Helvetica", 7), fg="#1a1a1a", bg="#D4D0C8")
+    trolltext1.place(x=60, y=30, width=110, height=70)
+    okbutton1 = tk.Button(trollwindow1, text="OK", fg="#1a1a1a", bg="#D4D0C8", command=trollwindow1.destroy)
     okbutton1.place(x=55, y=100, width=70, height=20)
-    closebutton1.image = pixel
-    okbutton1.image = pixel
+
+def loadscreen2():
+    global clock
+    global taskbar
+    global main_frame
+    for widget in main_frame.winfo_children():
+        widget.destroy()
+    for widget in taskbar.winfo_children():
+        widget.destroy()
+    taskbar = tk.Frame(root, bg="#D4D0C8")
+    taskbar.place(x=0, y=370, width=600, height=30)
+    main_frame = tk.Frame(root, bg=THEME_BG)
+    main_frame.place(x=0, y=0, width=600, height=370)
+    startbtnimagepath = os.path.join(BASE_DIR, "assets", "startbutton.png")
+    taskbar.startbtn_img = ImageTk.PhotoImage(Image.open(startbtnimagepath).resize((100, 20)))
+    startbtn = tk.Button(taskbar, image=taskbar.startbtn_img, bg="#D4D0C8", command=startbutton)
+    startbtn.place(x=10, y=5, width=100, height=20)
+    clock = tk.Label(taskbar, text="6:39 PM", fg=THEME_FG, bg="#D4D0C8")
+    clock.place(x=500, y=2, width=90, height=26)
+
+    mycptimgpath = os.path.join(BASE_DIR, "assets", "mycomputer.png")
+    main_frame.mycpt_img = ImageTk.PhotoImage(Image.open(mycptimgpath).resize((50, 50)))
+    mycpt = tk.Button(main_frame, image=main_frame.mycpt_img, bg=THEME_FG, command=mycomputer)
+    mycpt.place(x=10, y=10, width=50, height=50)
+
+    mydocsimgpath = os.path.join(BASE_DIR, "assets", "mydocuments.png")
+    main_frame.mydocs_img = ImageTk.PhotoImage(Image.open(mydocsimgpath).resize((50, 50)))
+    mydocs = tk.Button(main_frame, image=main_frame.mydocs_img, bg=THEME_FG, command=mydocuments)
+    mydocs.place(x=10, y=70, width=50, height=50)
+
+    recycleimgpath = os.path.join(BASE_DIR, "assets", "recyclebin.png")
+    main_frame.recycle_img = ImageTk.PhotoImage(Image.open(recycleimgpath).resize((50, 50)))
+    recycle = tk.Button(main_frame, image=main_frame.recycle_img, bg=THEME_FG, command=recyclebin)
+    recycle.place(x=10, y=130, width=50, height=50)
+
+    wmpimgpath = os.path.join(BASE_DIR, "assets", "wmp.png")
+    main_frame.wmp_img = ImageTk.PhotoImage(Image.open(wmpimgpath).resize((50, 50)))
+    wmp = tk.Button(main_frame, image=main_frame.wmp_img, bg=THEME_BG, command=openwmplayer)
+    wmp.place(x=10, y=190, width=50, height=50)
+
+    updatetime()
 
 def loadscreen1():
     global clock
+    global taskbar
+    global main_frame
+    taskbar = tk.Frame(root, bg="#D4D0C8")
+    taskbar.place(x=0, y=370, width=600, height=30)
+    main_frame = tk.Frame(root, bg=THEME_BG)
+    main_frame.place(x=0, y=0, width=600, height=370)
     for widget in main_frame.winfo_children():
         widget.destroy()
     for widget in taskbar.winfo_children():
@@ -189,19 +898,16 @@ def updatetime():
     global clock
     currenttime = strftime('%I:%M %p')
     clock.config(text=currenttime)
-    clock.after(60000, updatetime)
+    clock.after(1000, updatetime)
 
 def boot():
-    for widget in main_frame.winfo_children():
-        widget.destroy()
-    for widget in taskbar.winfo_children():
-        widget.destroy()
     bootsplashpath = os.path.join(BASE_DIR, "assets", "bootsplash.png")
     root.bootsplash_img = ImageTk.PhotoImage(Image.open(bootsplashpath).resize((600,400)))
-    bootsplash = tk.Label(main_frame, image=root.bootsplash_img)
+    bootsplash = tk.Label(root, image=root.bootsplash_img)
     bootsplash.place(x=0, y=0, width=600, height=400)
     root.update()
     root.after(3000, loadscreen1)
+
 
 root = tk.Tk()
 root.geometry("600x400")
@@ -221,10 +927,6 @@ try:
 except tk.TclError:
     pass
 style.configure(".", background=THEME_BG, foreground=THEME_FG, font=THEME_FONT)
-main_frame = tk.Frame(root, bg=THEME_BG)
-main_frame.place(x=0, y=0, width=600, height=370)
-taskbar = tk.Frame(root, bg="#D4D0C8")
-taskbar.place(x=0, y=370, width=600, height=30)
 pygame.mixer.init()
 boot()
 root.mainloop()
