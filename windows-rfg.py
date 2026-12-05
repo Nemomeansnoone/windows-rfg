@@ -3,7 +3,6 @@ from tkinter import ttk
 from PIL import Image
 from PIL import ImageTk
 import pygame
-from bvPlayer import bvPlayer
 
 import os
 import time
